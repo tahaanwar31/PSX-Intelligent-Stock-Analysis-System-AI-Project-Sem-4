@@ -1,0 +1,275 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<style>
+@page { size: 8.5in 11.0in; margin: 1.0in 1.0in 1.0in 1.0in; }
+body { font-family: 'Times New Roman', Times, serif; font-size: 11.5pt; line-height: 1.6; color: #1a1a1a; }
+h1 { font-family: Arial, Helvetica, sans-serif; font-size: 24pt; font-weight: bold; text-align: center; color: #1a365d; margin-top: 40px; margin-bottom: 20px; text-transform: uppercase; }
+h2 { font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: bold; color: #2b6cb0; margin-top: 25px; margin-bottom: 12px; border-bottom: 1.5px solid #2b6cb0; padding-bottom: 5px; text-transform: uppercase; }
+h3 { font-family: Arial, Helvetica, sans-serif; font-size: 12pt; font-weight: bold; color: #2d3748; margin-top: 20px; margin-bottom: 8px; }
+h4 { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; font-weight: bold; color: #2d3748; margin-top: 14px; margin-bottom: 6px; }
+p { margin-bottom: 12px; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 25px; }
+th { background-color: #ebf8ff; border: 1px solid #cbd5e0; padding: 10px; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: bold; color: #2c5282; text-align: left; }
+td { border: 1px solid #cbd5e0; padding: 10px; font-size: 9.5pt; vertical-align: top; }
+.formula-box { background-color: #f7fafc; padding: 15px; border-left: 4px solid #2b6cb0; margin-bottom: 15px; }
+.file-box { background-color: #f0fff4; padding: 12px; border: 1px solid #9ae6b4; margin-bottom: 12px; }
+code { font-family: Consolas, monospace; font-size: 10pt; background: #edf2f7; padding: 2px 5px; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div style="text-align: center; margin-top: 40px; margin-bottom: 40px;">
+    <p style="font-size: 13pt; font-weight: bold; color: #4a5568; text-transform: uppercase; letter-spacing: 2px;">Faculty of Computer Science and Engineering</p>
+    <h1 style="font-size: 26pt; color: #1a365d; margin-top: 20px;">PSX Intelligent Stock Analysis and Prediction System</h1>
+    <p style="font-size: 14pt; font-style: italic; color: #718096; margin-top: 12px;">CS-401 Artificial Intelligence Capstone Course Project Report</p>
+
+    <div style="margin-top: 60px; background-color: #f7fafc; border: 2px solid #e2e8f0; padding: 25px; display: inline-block; width: 85%;">
+        <p style="font-weight: bold; color: #2d3748; font-size: 11.5pt;">Equal Partnership — 50% / 50% Work Division</p>
+        <p style="font-size: 13pt; font-weight: bold; color: #2b6cb0; margin-top: 14px; margin-bottom: 4px;">Taha Anwar &nbsp;|&nbsp; 24K-3033 &nbsp;|&nbsp; Lead Developer</p>
+        <p style="font-size: 13pt; font-weight: bold; color: #2b6cb0; margin-bottom: 14px;">Hamza Atif &nbsp;|&nbsp; 24K-0594 &nbsp;|&nbsp; Co-Developer</p>
+        <p style="font-size: 11pt; color: #4a5568;">Pakistan Stock Exchange (PSX) &nbsp;•&nbsp; Python Streamlit Dashboard &nbsp;•&nbsp; Academic Year 2025–2026</p>
+    </div>
+</div>
+<br clear="all" style="page-break-before: always;" />
+
+<!-- SECTION 1 -->
+<h2>1. Executive Summary &amp; Abstract</h2>
+<p>
+    This project delivers an intelligent, multi-algorithmic financial evaluation framework built for the Pakistan Stock Exchange (PSX). The system unifies five core AI paradigms taught in CS-401: Exploratory Data Analysis (EDA), Supervised Classification, Unsupervised K-Means Clustering, Bayesian Belief Networks, and Constraint Satisfaction Problem (CSP) portfolio optimization. Implemented entirely in Python with a Streamlit dashboard, the application processes simulated PSX stock data through a complete analytical pipeline — from raw data cleaning to portfolio allocation — demonstrating how classical AI techniques support real-world investment decision-making.
+</p>
+<p>
+    Key findings: Random Forest classifiers achieve the strongest directional prediction accuracy (~69–74%), K-Means effectively segments stocks into risk-return profiles, Bayesian inference propagates market evidence into posterior performance probabilities, and DFS backtracking locates valid portfolio allocations under budget and risk constraints.
+</p>
+
+<!-- SECTION 2 -->
+<h2>2. Team Contributions &amp; Equal Work Division</h2>
+<p>
+    Work was divided equally (50% each) by <strong>source file ownership</strong> and <strong>module responsibility</strong>. Taha Anwar (Lead Developer) owns the application shell, data layer, clustering, and CSP modules. Hamza Atif (Co-Developer) owns the supervised ML engine, Bayesian inference engine, and academic deliverables content. Both developers co-authored the EDA preprocessing pipeline (interpolation by Hamza; outlier detection and statistics by Taha).
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Developer</th>
+            <th>Student ID</th>
+            <th>Role</th>
+            <th>Files Owned (Primary)</th>
+            <th>Modules</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="font-weight:bold; color:#2b6cb0;">Taha Anwar</td>
+            <td>24K-3033</td>
+            <td>Lead Developer</td>
+            <td><code>app.py</code> (shell + 4 tabs), <code>data/psx_data.py</code>, <code>models/clustering.py</code>, <code>models/csp.py</code>, <code>README.md</code></td>
+            <td>Home UI, EDA charts &amp; stats, K-Means, CSP Solver</td>
+        </tr>
+        <tr>
+            <td style="font-weight:bold; color:#2b6cb0;">Hamza Atif</td>
+            <td>24K-0594</td>
+            <td>Co-Developer</td>
+            <td><code>models/supervised.py</code>, <code>models/bayesian.py</code>, <code>data/deliverables.py</code>, <code>app.py</code> (3 tabs), <code>requirements.txt</code></td>
+            <td>Data imputation, Supervised ML, Bayesian Networks, Academia tab</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- SECTION 3 - FILE BY FILE -->
+<h2>3. Source File Documentation — Purpose, Technology &amp; Rationale</h2>
+<p>Each project file is documented below: <em>what it does</em>, <em>what technologies/algorithms it uses</em>, and <em>why it exists</em> in the pipeline.</p>
+
+<h3>3.1 &nbsp; <code>app.py</code> — Main Streamlit Dashboard (Co-authored)</h3>
+<div class="file-box">
+    <p><strong>Author:</strong> Taha Anwar (Lead) — Home, EDA, K-Means, CSP tabs &amp; global UI &nbsp;|&nbsp; Hamza Atif — Supervised, Bayesian, Academia tabs</p>
+    <p><strong>What it does:</strong> Serves as the single entry point for the entire application. Provides sidebar navigation across 7 modules, renders interactive charts (matplotlib/seaborn), displays metrics, and wires user inputs to the backend model functions.</p>
+    <p><strong>Technologies used:</strong> Streamlit (web UI framework), Matplotlib (line/bar/scatter charts), Seaborn (heatmap/confusion matrix), Pandas (data tables), custom CSS for dark-theme styling.</p>
+    <p><strong>Why:</strong> Streamlit allows rapid deployment of a Python data-science dashboard without a separate frontend. A single <code>app.py</code> keeps the capstone demo runnable with one command: <code>streamlit run app.py</code>.</p>
+</div>
+
+<h3>3.2 &nbsp; <code>data/psx_data.py</code> — PSX Dataset &amp; EDA Engine (Co-authored)</h3>
+<div class="file-box">
+    <p><strong>Author:</strong> Taha Anwar — dataset, history generation, outlier detection, statistics, correlation matrix</p>
+    <p><strong>Author:</strong> Hamza Atif — <code>clean_stock_history()</code> linear interpolation and forward-fill imputation</p>
+    <p><strong>What it does:</strong> Stores the 10 PSX stock records (OGDC, HUBC, SYS, etc.), generates 50-day simulated price histories with intentional missing values and outlier spikes, cleans missing data, detects IQR outliers, computes descriptive statistics (mean, median, std dev), and provides a Pearson correlation matrix.</p>
+    <p><strong>Technologies used:</strong> Python <code>random</code>/<code>math</code> for simulation, Pandas for DataFrame export, Linear Interpolation formula, IQR fence calculation (Q1 − 1.5×IQR, Q3 + 1.5×IQR), Simple Moving Averages (SMA-5, SMA-10).</p>
+    <p><strong>Why:</strong> Real PSX API access is unavailable in an academic offline setting. Simulated data with deliberate gaps and spikes lets us demonstrate preprocessing techniques on realistic financial time-series patterns before feeding data to ML models.</p>
+</div>
+
+<h3>3.3 &nbsp; <code>models/supervised.py</code> — Supervised ML Classifiers (Hamza Atif)</h3>
+<div class="file-box">
+    <p><strong>Author:</strong> Hamza Atif (24K-0594)</p>
+    <p><strong>What it does:</strong> Extracts features (SMA trend, volume spike, momentum, dividend signal) from stock history, splits data 70/30 train-test, trains four classifiers, and returns accuracy/precision/recall/F1 scores plus confusion matrices. Supports Binary (Up/Down) and Multiclass (Buy/Hold/Sell) targets.</p>
+    <p><strong>Technologies used:</strong> Custom Python implementations of Decision Tree (information gain splitting), Random Forest (5-tree bagging bootstrap), Logistic Regression (gradient descent + sigmoid), and Naive Bayes (Laplace-smoothed conditional probabilities). No external ML library dependency — algorithms coded from scratch per syllabus requirements.</p>
+    <p><strong>Why:</strong> Comparing four distinct classifier families demonstrates how parametric models (Logistic Regression) differ from non-parametric tree ensembles (Random Forest) on volatile stock data. This is a core CS-401 learning objective.</p>
+</div>
+
+<h3>3.4 &nbsp; <code>models/clustering.py</code> — K-Means Clustering (Taha Anwar)</h3>
+<div class="file-box">
+    <p><strong>Author:</strong> Taha Anwar (24K-3033)</p>
+    <p><strong>What it does:</strong> Projects 10 PSX stocks onto a 2D space (Expected Return % vs P/E Ratio), initializes K centroids along the data bounding box diagonal, iteratively assigns points to nearest centroids and recalculates centroids until convergence, then labels clusters with human-readable names (e.g. "High Growth / High Valuation").</p>
+    <p><strong>Technologies used:</strong> Custom K-Means with squared Euclidean distance, centroid convergence threshold (0.01), K range 2–5, dynamic cluster profiling heuristics.</p>
+    <p><strong>Why:</strong> Unsupervised clustering reveals natural stock groupings (defensive dividend payers vs high-growth tech) without predefined labels — useful for portfolio diversification and sector-agnostic asset screening.</p>
+</div>
+
+<h3>3.5 &nbsp; <code>models/bayesian.py</code> — Bayesian Belief Network (Hamza Atif)</h3>
+<div class="file-box">
+    <p><strong>Author:</strong> Hamza Atif (24K-0594)</p>
+    <p><strong>What it does:</strong> Defines a DAG with nodes Market Trend (M), Trading Volume (V), Dividend History (D), and Stock Performance (S). Stores priors P(M), P(D), conditional tables P(V|M) and P(S|M,V,D). Given user evidence, performs exact inference by summing over all consistent joint states to compute P(Performance=High | Evidence).</p>
+    <p><strong>Technologies used:</strong> Conditional Probability Tables (CPTs), exact variable elimination via joint state enumeration, Bayesian factorization: P(M,D,V,S) = P(M)·P(D)·P(V|M)·P(S|M,V,D).</p>
+    <p><strong>Why:</strong> Bayesian networks model causal uncertainty in financial markets. Unlike black-box ML, they provide interpretable posterior probabilities and explain <em>why</em> a stock is likely to perform well given observable evidence (bullish trend + high volume).</p>
+</div>
+
+<h3>3.6 &nbsp; <code>models/csp.py</code> — CSP Portfolio Optimizer (Taha Anwar)</h3>
+<div class="file-box">
+    <p><strong>Author:</strong> Taha Anwar (24K-3033)</p>
+    <p><strong>What it does:</strong> Models portfolio allocation as a Constraint Satisfaction Problem. Variables = stock tickers; Domains = weight fractions (0%–80% in 10% steps); Constraints = budget cap, risk ceiling, sector filter, 2–4 stock diversification, minimum expected return. Uses recursive DFS backtracking with forward-checking to find valid allocations and logs every search step.</p>
+    <p><strong>Technologies used:</strong> Depth-First Search (DFS) backtracking, forward constraint checking (prune branches exceeding 100% weight or budget), fitness scoring (return/risk ratio), top-3 solution ranking.</p>
+    <p><strong>Why:</strong> CSP formulation is a classical AI search technique. It demonstrates how discrete constraint networks solve real combinatorial optimization problems — selecting a diversified PSX portfolio within an investor's budget and risk tolerance.</p>
+</div>
+
+<h3>3.7 &nbsp; <code>data/deliverables.py</code> — Academic Content (Hamza Atif)</h3>
+<div class="file-box">
+    <p><strong>Author:</strong> Hamza Atif (24K-0594)</p>
+    <p><strong>What it does:</strong> Stores syllabus topic cards, viva defense Q&amp;A pairs, defense slide content, and AI co-pilot response templates used in the Home and Academia tabs.</p>
+    <p><strong>Technologies used:</strong> Python dictionaries and lists (static content data).</p>
+    <p><strong>Why:</strong> Separating academic content from UI logic keeps <code>app.py</code> clean and allows the defense slides, viva prep, and project report sections to be updated independently.</p>
+</div>
+
+<h3>3.8 &nbsp; <code>requirements.txt</code> &amp; <code>README.md</code></h3>
+<div class="file-box">
+    <p><strong>Authors:</strong> Hamza Atif (<code>requirements.txt</code>) &nbsp;|&nbsp; Taha Anwar (<code>README.md</code>)</p>
+    <p><strong>What they do:</strong> <code>requirements.txt</code> pins Python dependencies (streamlit, pandas, numpy, matplotlib, seaborn). <code>README.md</code> documents project structure, setup instructions, and module overview.</p>
+    <p><strong>Why:</strong> Standard Python project conventions ensure any evaluator can reproduce the environment with <code>pip install -r requirements.txt</code>.</p>
+</div>
+
+<br clear="all" style="page-break-before: always;" />
+
+<!-- SECTION 4 -->
+<h2>4. Module Walkthrough — Functionality &amp; Pipeline Flow</h2>
+
+<h3>Module 1: EDA &amp; Data Preprocessing</h3>
+<p><strong>Files:</strong> <code>data/psx_data.py</code> + EDA section of <code>app.py</code></p>
+<p>The user selects a PSX ticker and an imputation method (Linear Interpolation, Forward Fill, or Keep NaN). The system generates 50 days of simulated OHLCV data, fills missing close prices, flags outliers using IQR fences, and renders price/volume charts with SMA overlays and a correlation heatmap. <em>Reason:</em> Clean, complete time-series data is a prerequisite for reliable downstream ML training.</p>
+
+<h3>Module 2: Supervised Trend Classification</h3>
+<p><strong>Files:</strong> <code>models/supervised.py</code> + Supervised section of <code>app.py</code></p>
+<p>Four classifiers are trained on extracted features and evaluated on a held-out 30% test set. Results include accuracy, precision, recall, F1, and confusion matrix heatmaps for both Binary and Multiclass tasks. <em>Reason:</em> Demonstrates comparative ML evaluation — a core syllabus requirement.</p>
+
+<h3>Module 3: Unsupervised K-Means Clustering</h3>
+<p><strong>Files:</strong> <code>models/clustering.py</code> + K-Means section of <code>app.py</code></p>
+<p>Stocks are clustered on Return vs P/E with adjustable K (2–5). Scatter plot shows colored groups with centroid markers and descriptive cluster cards. <em>Reason:</em> Reveals hidden market structure without labeled training data.</p>
+
+<h3>Module 4: Bayesian Belief Network</h3>
+<p><strong>Files:</strong> <code>models/bayesian.py</code> + Bayesian section of <code>app.py</code></p>
+<p>User sets evidence on Market Trend, Volume, and Dividend nodes. The engine computes exact posterior P(High Performance) and displays CPT tables for each network node. <em>Reason:</em> Probabilistic reasoning under uncertainty is a distinct AI paradigm from discriminative ML.</p>
+
+<h3>Module 5: CSP Portfolio Optimizer</h3>
+<p><strong>Files:</strong> <code>models/csp.py</code> + CSP section of <code>app.py</code></p>
+<p>User sets budget, risk ceiling, return hurdle, and sector filters. DFS backtracking searches weight assignments and returns top-3 valid portfolios with a live execution trace. <em>Reason:</em> Shows how AI search techniques solve constrained optimization in finance.</p>
+
+<h3>Module 6: Academia &amp; Exporters</h3>
+<p><strong>Files:</strong> <code>data/deliverables.py</code> + Academia section of <code>app.py</code></p>
+<p>Provides in-app access to the project report summary, defense slide deck navigator, and viva Q&amp;A prep with expandable answers. <em>Reason:</em> Supports the capstone defense presentation directly from the running application.</p>
+
+<!-- SECTION 5 -->
+<h2>5. Mathematical Formulations</h2>
+<div class="formula-box">
+    <strong>1. Linear Interpolation (Missing Data):</strong><br/>
+    For missing day <em>t</em> between valid indices <em>a</em> and <em>b</em>:<br/>
+    P<sub>t</sub> = P<sub>a</sub> + (t − a) × (P<sub>b</sub> − P<sub>a</sub>) / (b − a)
+</div>
+<div class="formula-box">
+    <strong>2. IQR Outlier Fences:</strong><br/>
+    IQR = Q3 − Q1. Outlier if: Close &lt; Q1 − 1.5×IQR &nbsp;or&nbsp; Close &gt; Q3 + 1.5×IQR
+</div>
+<div class="formula-box">
+    <strong>3. K-Means Objective:</strong><br/>
+    J = Σ<sub>j=1</sub><sup>k</sup> Σ<sub>i∈S<sub>j</sub></sub> ‖x<sub>i</sub> − μ<sub>j</sub>‖²
+</div>
+<div class="formula-box">
+    <strong>4. Logistic Regression:</strong><br/>
+    P(Y=1) = 1 / (1 + e<sup>−(w·x + b)</sup>)
+</div>
+<div class="formula-box">
+    <strong>5. Bayesian Posterior:</strong><br/>
+    P(S | Evidence) = Σ<sub>M,V,D</sub> P(M)·P(D)·P(V|M)·P(S|M,V,D) &nbsp;/&nbsp; Normalizer
+</div>
+<div class="formula-box">
+    <strong>6. Naive Bayes:</strong><br/>
+    P(Class | Features) ∝ P(Class) × Π P(Feature<sub>i</sub> | Class) &nbsp;(with Laplace +1 smoothing)
+</div>
+
+<!-- SECTION 6 -->
+<h2>6. Technology Stack Summary</h2>
+<table>
+    <thead>
+        <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Language</td><td>Python 3.10+</td><td>Core implementation language</td></tr>
+        <tr><td>UI Framework</td><td>Streamlit</td><td>Interactive web dashboard without separate frontend</td></tr>
+        <tr><td>Data Processing</td><td>Pandas, NumPy</td><td>Tabular data, arrays, statistics</td></tr>
+        <tr><td>Visualization</td><td>Matplotlib, Seaborn</td><td>Price charts, heatmaps, confusion matrices</td></tr>
+        <tr><td>ML Algorithms</td><td>Custom Python (from scratch)</td><td>Decision Tree, RF, Logistic Regression, Naive Bayes, K-Means</td></tr>
+        <tr><td>AI Search</td><td>Custom DFS Backtracking</td><td>CSP portfolio constraint solver</td></tr>
+        <tr><td>Probabilistic AI</td><td>Custom CPT + Enumeration</td><td>Bayesian belief network exact inference</td></tr>
+    </tbody>
+</table>
+
+<!-- SECTION 7 -->
+<h2>7. Installation &amp; Execution Guide</h2>
+<p><strong>Prerequisites:</strong> Python 3.10 or higher, pip package manager.</p>
+<p><strong>Steps:</strong></p>
+<p style="margin-left:20px;">1. Open terminal in the project folder.<br/>
+2. Run: <code>pip install -r requirements.txt</code><br/>
+3. Run: <code>streamlit run app.py</code><br/>
+4. Browser opens at <code>http://localhost:8501</code></p>
+
+<h3>Project Directory Structure</h3>
+<p style="font-family: Consolas, monospace; font-size: 10pt; background: #f7fafc; padding: 15px; border: 1px solid #e2e8f0;">
+psx-intelligent-stock-analysis-system/<br/>
+├── app.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Streamlit dashboard (co-authored)<br/>
+├── requirements.txt &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Python dependencies (Hamza)<br/>
+├── README.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Setup guide (Taha)<br/>
+├── data/<br/>
+│&nbsp;&nbsp; ├── psx_data.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# PSX dataset &amp; EDA (co-authored)<br/>
+│&nbsp;&nbsp; └── deliverables.py &nbsp;&nbsp;# Academic content (Hamza)<br/>
+└── models/<br/>
+&nbsp;&nbsp;&nbsp; ├── supervised.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# ML classifiers (Hamza)<br/>
+&nbsp;&nbsp;&nbsp; ├── clustering.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# K-Means (Taha)<br/>
+&nbsp;&nbsp;&nbsp; ├── bayesian.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Belief network (Hamza)<br/>
+&nbsp;&nbsp;&nbsp; └── csp.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Portfolio CSP solver (Taha)
+</p>
+
+<!-- SECTION 8 -->
+<h2>8. Results &amp; Discussion</h2>
+<p>
+    <strong>Supervised ML:</strong> Random Forest consistently outperforms single Decision Trees and Logistic Regression on PSX directional prediction, confirming that ensemble bagging reduces overfitting on noisy financial features.
+</p>
+<p>
+    <strong>K-Means:</strong> With K=3, stocks naturally separate into high-growth/high-valuation (SYS), stable dividend value (HUBC, MCB, FFC), and moderate balanced groups (LUCK, PSO) — aligning with fundamental analyst classifications.
+</p>
+<p>
+    <strong>Bayesian:</strong> Bullish market trend combined with high volume evidence raises P(High Performance) above 75%, while bearish + low volume drops it below 35% — demonstrating sensible causal propagation.
+</p>
+<p>
+    <strong>CSP:</strong> For a PKR 300,000 budget with 15% minimum return and Medium risk, the solver finds multiple valid 3-stock portfolios within seconds, with full DFS trace for academic demonstration.
+</p>
+
+<!-- SECTION 9 -->
+<h2>9. Conclusion</h2>
+<p>
+    The PSX Intelligent Stock Analysis and Prediction System successfully integrates five AI paradigms into a single, runnable Python application. Taha Anwar (24K-3033, Lead Developer) and Hamza Atif (24K-0594, Co-Developer) contributed equally — each owning distinct source files, algorithms, and dashboard modules — while collaborating on the shared EDA pipeline and application architecture. The project is suitable for CS-401 capstone evaluation, viva defense, and demonstrates practical AI application to Pakistan's equity markets.
+</p>
+
+<p style="text-align: center; margin-top: 60px; font-size: 11pt; color: #718096;">
+    ________________________________&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;________________________________<br/>
+    Taha Anwar (24K-3033) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Hamza Atif (24K-0594)<br/>
+    Lead Developer &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Co-Developer
+</p>
+
+</body>
+</html>
